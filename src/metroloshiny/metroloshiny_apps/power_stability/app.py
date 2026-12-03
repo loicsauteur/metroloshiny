@@ -624,6 +624,8 @@ def get_file_dataframe() -> pd.DataFrame:
 
     # Remove columns with only NaN values
     df = df.dropna(axis=1, how="all", ignore_index=True)
+    # Convert remaining NaNs to empty strings (helps for local file)
+    df.fillna("", inplace=True)
     # Remove columns with only empty strings (does not handle spaces...)
     df = df.loc[:, (df != "").any(axis=0)]
 
