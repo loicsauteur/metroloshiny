@@ -17,7 +17,7 @@ It makes use of a google sheet as "database", where new metrology measurements c
 
 
 # Table of Contents
-1. [Overview](#Overview) <!--This works!-->
+1. [Overview](#Metroloshiny) <!--This works!-->
 2. [Usage](#Usage)
    1. [Data upload](#Data-upload)
       1. [Data upload for PSF measurements](#Data-upload-for-PSF-measurements)
@@ -246,7 +246,7 @@ To bump the version:
 - commit the change
 - add a tag
 - push
-Follow the re-install instructions above; (local pixi env update is **not** necessary for the push to server)
+Follow the re-install instructions above; (local pixi env update is **not** necessary for the push to server, but for proper version display...)
 -->
 
 ## Testing locally
