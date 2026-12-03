@@ -167,6 +167,9 @@ def create_power_linearity_table() -> pd.DataFrame:
     # Fix when swapping microscope, when df probably not ready yet
     if date not in list(df.columns):
         return pd.DataFrame()
+    # Fix when swapping info column, "kind" may not be updated yet
+    if input.kind() not in list(df.columns):
+        return pd.DataFrame()
     # Filter df by the selected line
     if input.line() != "All":
         df = filter_by_column_value(
@@ -364,7 +367,7 @@ def update_power_choices():
 
 
 def create_power_linearity_plot(df: pd.DataFrame):  # -> sns.lineplot:
-    """Create the power linearty line plot.
+    """Create the power linearity line plot.
 
     Parameters
     ----------
