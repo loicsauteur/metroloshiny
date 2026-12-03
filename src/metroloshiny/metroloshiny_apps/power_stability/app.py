@@ -22,12 +22,6 @@ from metroloshiny.utils.plot_utils import nm_to_rgb, no_data_plotly
 from metroloshiny.utils.read_file import get_data_folder, get_sheet, load_doc
 from metroloshiny.utils.yaml_utils import read_long_term_power_yaml
 
-# TODO
-#   - test the thing below
-#   - write the test
-
-# TODO / FIXME test side-bar reactive events, only on the previous event instead of all previous ones...
-
 # TODO - REMEMBER: i need the same local files as on the server when working with the google sheet...
 
 
