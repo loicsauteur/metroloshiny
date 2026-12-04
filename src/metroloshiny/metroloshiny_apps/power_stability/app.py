@@ -250,44 +250,6 @@ def yaml_files_to_dfs(paths: list[str]) -> dict[str, pd.DataFrame]:
 
 
 @reactive.calc
-def create_table_from_single_plot() -> pd.DataFrame:
-    """Filter a dataframe for chosen wavelength, to plot for multiple dates.
-
-    Reactive calculation that works on a dataframe with columns:
-        - Time (s)
-        - Wavelength
-        - multiple dates (YYYYMMDD)
-
-    Requires also an input wavelength (int) for the selected wavelength.
-
-    Returns
-    -------
-    pd.DataFrame
-        with columns:
-        - Time (s) or Time (min)
-        - multiple dates (YYYYMMDD)
-    """
-    # Get the relevant data
-    df = load_files()
-    wave = input.input_select_wave()
-    # Return empty plot if there is no data
-    if df.empty or wave is None:
-        return pd.DataFrame()
-
-    # Convert the wavelength to integer
-    wave = int(wave)
-
-    # Filter the dataframe for the selected wavelength
-    cur_df = filter_by_column_value(df, "Wavelength", wave)
-    # Drop columns, which do not have any values
-    cur_df = cur_df.dropna(axis=1, how="all")
-    # FIXME not sure if necessary, but drop nan rows
-    cur_df = cur_df.dropna(axis=0, how="any")
-
-    return cur_df
-
-
-@reactive.calc
 def create_single_plot():
     """Create a plot for a single wavelength and multiple dates.
 
@@ -374,7 +336,7 @@ def create_average_plot(df: pd.DataFrame):
         return no_data_plotly()
 
     # Column title for the x-axis
-    x_col = df.columns[0]  # Time column (maybe (s) or (ming))
+    x_col = df.columns[0]  # Time column (maybe (s) or (min))
 
     # Get the wavelengths (make sure it is ints)
     waves = np.unique(np.asarray(df["Wavelength"]))
@@ -456,8 +418,10 @@ def create_average_plot(df: pd.DataFrame):
                 },
                 hovertemplate=(
                     "<b>%{fullData.name}</b><br>"
-                    "Date: %{x}<br>"
-                    "mW: %{y:.3f}<extra></extra>"
+                    "Power: %{y:.3f} mW<br>"
+                    "Time: %{x} min<br><extra></extra>"
+                    if "min" in x_col
+                    else "Time: %{x} s<br><extra></extra>"
                 ),
                 name=f"Average {wave}nm",
                 showlegend=False,
@@ -474,8 +438,10 @@ def create_average_plot(df: pd.DataFrame):
                     name=str(col),
                     hovertemplate=(
                         "<b>%{fullData.name}</b><br>"
-                        "Date: %{x}<br>"
-                        "mW: %{y:.3f}<extra></extra>"
+                        "Power: %{y:.3f} mW<br>"
+                        "Time: %{x} min<br><extra></extra>"
+                        if "min" in x_col
+                        else "Time: %{x} s<br><extra></extra>"
                     ),
                     connectgaps=False,  # leaves the gap where column 2 is NaN # FIXME that is from Claude
                     visible="legendonly",  # Hides the line at plot creation, but can be activated from legend
@@ -494,6 +460,44 @@ def create_average_plot(df: pd.DataFrame):
 
 
 # Reactive calculations             ------------------------------------------
+
+
+@reactive.calc
+def create_table_from_single_plot() -> pd.DataFrame:
+    """Filter a dataframe for chosen wavelength, to plot for multiple dates.
+
+    Reactive calculation that works on a dataframe with columns:
+        - Time (s)
+        - Wavelength
+        - multiple dates (YYYYMMDD)
+
+    Requires also an input wavelength (int) for the selected wavelength.
+
+    Returns
+    -------
+    pd.DataFrame
+        with columns:
+        - Time (s) or Time (min)
+        - multiple dates (YYYYMMDD)
+    """
+    # Get the relevant data
+    df = load_files()
+    wave = input.input_select_wave()
+    # Return empty plot if there is no data
+    if df.empty or wave is None:
+        return pd.DataFrame()
+
+    # Convert the wavelength to integer
+    wave = int(wave)
+
+    # Filter the dataframe for the selected wavelength
+    cur_df = filter_by_column_value(df, "Wavelength", wave)
+    # Drop columns, which do not have any values
+    cur_df = cur_df.dropna(axis=1, how="all")
+    # FIXME not sure if necessary, but drop nan rows
+    cur_df = cur_df.dropna(axis=0, how="any")
+
+    return cur_df
 
 
 @reactive.calc
