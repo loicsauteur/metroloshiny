@@ -38,6 +38,8 @@ if dataframe["Objective"].str.startswith("ID").any():
 
 # FIXME: on line 466 - not sure how: UserWarning: Ignoring `palette` because no `hue` variable has been assigned.
 
+# FIXME: CSU-W1 laser (50um disk) data has lots of 1 values in the table... maybe something went wrong during copy?? TODO check original data
+
 # Global variable       ------------------------------------------------------
 
 # Reactive & general variables      ------------------------------------------
@@ -545,7 +547,7 @@ def create_power_stability_plot(df: pd.DataFrame):  # -> sns.lineplot:
     # Custom hover template
     plot.update_traces(
         hovertemplate="<b>%{fullData.name}</b><br>"
-        "Date: %{x}<br>"
+        "Date: %{x|%Y%m%d}<br>"
         "mW: %{y:.3f}<extra></extra>"
     )
     return plot
